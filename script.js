@@ -395,6 +395,12 @@ if (calendlyURL) {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.textContent = "Book a Call";
+link.onclick = function (event) {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (typeof window.Calendly?.initPopupWidget !== "function") return;
+  event.preventDefault();
+  window.Calendly.initPopupWidget({ url: calendlyURL });
+};
     link.removeAttribute("data-intent");
   });
 }
