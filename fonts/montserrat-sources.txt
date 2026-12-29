@@ -1,0 +1,10 @@
+Montserrat • Google Fonts
+https://fonts.google.com/specimen/Montserrat
+SIL Open Font License 1.1
+https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/OFL.txt
+
+Original font files
+montserrat-latin.woff2
+https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459Wlhyw.woff2
+montserrat-peso.woff2
+https://fonts.gstatic.com/l/font?kit=JTUSjIg1_i6t8kCHKm45xWtzzexhSg&skey=7bc19f711c0de8f&v=v31

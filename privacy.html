@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-PH">
+<head>
+  <meta charset="utf-8">
+  <meta name="theme-color" content="#003060">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Privacy notice | HighGroundProperties</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="fonts/montserrat.css">
+  <link rel="stylesheet" href="fonts/playfairdisplay.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="animations.css">
+  <script src="config.js"></script>
+</head>
+<body class="simple">
+  <header>
+    <div class="wrap head-row">
+      <a class="brand" href="index.html#home" aria-label="HighGroundProperties home">
+        <img id="logo" width="58" height="58" alt="">
+        <span>HighGround<small>Properties</small></span>
+      </a>
+      <a class="btn on-dark nav-cta" href="index.html#home">Home</a>
+    </div>
+  </header>
+  <main>
+    <p class="eyebrow">Your information</p>
+    <h1>Privacy notice</h1>
+    <!-- Update this notice to match your live business practices before launching. -->
+<p>The lot calculator works in your browser. The site stores a short flag in the current tab to remember whether you have seen the introduction.</p>
+<h2>Preparing an inquiry</h2>
+<p>When you prepare a copyable draft, it stays on this page. Choosing Copy writes the message to your clipboard. To send it, use a contact channel of your choice.</p>
+<p>When a Jotform is connected, continuing to the form passes your lot choice, preferred area, inquiry type and estimated price to Jotform. The form may also receive campaign identifiers from the link you used. Contact details you submit go to the property team through that form so they can follow up.</p>
+<h2>External services</h2>
+<p>The quick-reply assistant runs locally. A map, a YouTube player or an inquiry form may load content from another provider when enabled. When enabled, the Calendly link opens a separate booking page without forwarding your inquiry details. Links to social platforms also open outside this site. Each provider handles information under its own privacy notice.</p>
+<h2>Questions and requests</h2>
+<p>Use the <a href="index.html#contact">contact section</a> to find the team’s available channels. Please avoid including identity documents, bank details or payment information in an initial inquiry.</p>
+<!-- [ADD VERIFIED BUSINESS NAME, PRIVACY CONTACT, RETENTION AND REQUEST DETAILS HERE] -->
+    <a class="btn primary" href="index.html#inquiry">Return to Inquiry</a>
+  </main>
+  <script>
+    document.getElementById("logo").src = window.PROPERTY_SITE.logo;
+    const sample = document.querySelector("[data-disclosure]");
+    if (sample) sample.hidden = !window.PROPERTY_SITE.samplePhotos;
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+/* One short intro per tab. Visitors can skip it or replay it in the footer. */
+@keyframes settle{from{transform:scale(1.1)}to{transform:scale(1.025)}}
+@keyframes uncover{from{opacity:.1}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@media(prefers-reduced-motion:no-preference){
+  #intro[open]::before{animation:settle 4s ease-out both,uncover .75s ease-out both}
+  #intro[open] .intro-content img{animation:rise .62s both}
+  #intro[open] .intro-title{animation:rise .68s .25s both}
+  #intro[open] .intro-content p{animation:rise .66s .52s both}
+  #intro[open] #enter{animation:rise .52s .75s both}
+  #intro[open].suspended::before,#intro[open].suspended .intro-content *,#intro[open].suspended #enter{animation-play-state:paused}
+  #intro.leaving{opacity:0;transition:opacity .45s;pointer-events:none}
+  .arrive .hero-body{animation:rise .65s ease-out both}
+  #enter i,.scroll-hint i{animation:nudge 1.65s ease-in-out 3}
+  #chat:not([hidden]){animation:rise .24s ease-out both}
+  details[open] p{animation:rise .18s both}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}

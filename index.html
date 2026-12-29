@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en-PH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HighGroundProperties | Lots in Santa Maria, Laguna</title>
+  <meta name="description" content="Compare four lot types in Santa Maria, Laguna, estimate the land price for your preferred area, and request property details from HighGroundProperties.">
+  <meta name="theme-color" content="#003060">
+  <meta property="og:title" content="HighGroundProperties | Land in Santa Maria, Laguna">
+  <meta property="og:description" content="Compare lot types and estimate your land price by area.">
+  <meta property="og:type" content="website">
+  <!-- SOCIAL PREVIEW: add absolute URLs for og:url and og:image after choosing a domain. -->
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preload" href="fonts/playfairdisplay-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/montserrat.css">
+  <link rel="stylesheet" href="fonts/playfairdisplay.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="animations.css">
+  <script src="config.js"></script>
+  <script src="script.js" defer></script>
+  <script src="calculator.js" defer></script>
+  <script src="chatbot.js" defer></script>
+</head>
+<body>
+  <a href="#properties" class="skip">Skip to lot prices</a>
+  <noscript>This page needs JavaScript for pricing and inquiries. Please enable it and reload.</noscript>
+  <!-- START 01 · CINEMATIC INTRO — logo and optional sound in config.js -->
+  <dialog id="intro" aria-label="Welcome to HighGroundProperties">
+    <button class="skip-intro" type="button">Skip intro</button>
+    <button id="sound" class="round" type="button" hidden aria-label="Turn on intro sound"><i data-icon="mute"></i></button>
+    <div class="intro-content">
+      <img data-logo alt="" width="116" height="116">
+      <div class="intro-title" data-brand>HighGroundProperties</div>
+      <p>Your Future Starts on Higher Ground.</p>
+      <button type="button" id="enter" class="round" aria-label="Enter website" autofocus><i data-icon="down"></i></button>
+    </div>
+  </dialog>
+  <!-- END 01 -->
+
+  <!-- START 02 · HEADER & NAVIGATION -->
+  <header id="header">
+    <div class="wrap head-row">
+      <a class="brand" href="#home" aria-label="HighGroundProperties home">
+        <img data-logo alt="" width="58" height="58">
+        <span>HighGround<small>Properties</small></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation" id="menu">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#properties">Properties</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#location">Location</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn on-dark nav-cta" href="#inquiry">Inquire Now</a>
+      <button type="button" id="toggle" class="plain" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><i data-icon="menu"></i></button>
+    </div>
+  </header>
+  <!-- END 02 -->
+
+  <main>
+    <!-- START 03 · HERO & LANDSCAPE SLIDER — edit panoramas in config.js -->
+    <section id="home" class="hero" aria-label="Land for sale">
+      <div id="scenes" aria-hidden="true"></div>
+      <div class="hero-shade"></div>
+      <div class="wrap hero-body">
+        <p class="eyebrow place"><i data-icon="pin"></i><span data-location>Santa Maria, Laguna</span></p>
+        <h1>Own a Piece<br>of Tomorrow<span>.</span></h1>
+        <p class="intro-price">Regular inner lots for only <span><strong data-base></strong> / sqm</span></p>
+        <div class="actions">
+          <a class="btn on-dark" href="#properties">Explore Lots</a>
+          <button type="button" class="btn outline" data-watch><i data-icon="play"></i><span data-watch-label>Watch Preview</span></button>
+        </div>
+      </div>
+      <div class="wrap hero-lower">
+        <div class="scene-controls" aria-label="Landscape gallery" role="group">
+          <button type="button" class="round" id="scene-prev" aria-label="Previous landscape"><i data-icon="left"></i></button>
+          <button type="button" class="round" id="scene-next" aria-label="Next landscape"><i data-icon="right"></i></button>
+          <div class="position" aria-live="polite"><b id="current">01</b><span class="track"><span></span></span><span id="count">03</span></div>
+        </div>
+        <a href="#properties" class="scroll-hint" aria-label="Scroll to explore available lot types"><span>Scroll to explore</span><i data-icon="down"></i></a>
+      </div>
+    </section>
+    <!-- END 03 -->
+
+    <!-- START 04 · LOT TYPES — all cards use the lots list in config.js -->
+    <section id="properties" class="wrap section">
+      <div class="section-head">
+        <div><p class="eyebrow">Lots &amp; pricing</p><h2>Find the right lot for you.</h2></div>
+        <a class="text-link" href="#calculator"><i data-icon="calculator"></i>Estimate your price</a>
+      </div>
+      <div class="lots" id="lot-list"></div>
+      <template id="lot-template">
+        <article class="lot">
+          <img alt="" loading="lazy" width="420" height="314">
+          <div class="lot-text">
+            <h3></h3>
+            <p class="rate">For only <strong></strong> / sqm</p>
+            <p class="lot-info"></p>
+            <a class="btn line" href="#inquiry">Inquire About This Lot</a>
+          </div>
+        </article>
+      </template>
+      <p class="note" data-sample>All images are illustrative. They do not show the lots for sale.</p>
+    </section>
+    <!-- END 04 -->
+
+    <!-- START 05 · PRICE CALCULATOR — calculator.js -->
+    <section id="calculator" class="calc section">
+      <div class="wrap calc-grid">
+        <div>
+          <p class="eyebrow">Lot calculator</p><h2>Estimate your land price.</h2>
+          <p>Select a lot type and enter an area to compare costs. The sample area is for calculation only.</p>
+          <div class="fields">
+            <label>Lot type<select id="calc-type"></select></label>
+            <label>Lot area (sqm)<input type="number" id="calc-area" value="100" min="0.01" step="0.01" inputmode="decimal" required aria-describedby="area-error"></label>
+          </div>
+          <div id="area-error" class="error" role="alert"></div>
+        </div>
+        <div class="result">
+          <span>Estimated total price</span>
+          <output id="calc-total" for="calc-type calc-area" aria-live="polite"></output>
+          <p id="calculation"></p>
+          <button type="button" id="request-reservation" class="btn on-dark">Request a Reservation</button>
+          <small>Land price only. Availability, fees and taxes need confirmation.</small>
+        </div>
+      </div>
+    </section>
+    <!-- END 05 -->
+
+    <!-- START 06 · AREA & BUYER INFORMATION -->
+    <section class="wrap section story">
+      <img loading="lazy" src="images/valley.webp" width="680" height="525" alt="Illustrative view of green fields beneath a mountain ridge">
+      <div>
+        <p class="eyebrow">Santa Maria, Laguna</p><h2>What to look for on a site visit.</h2>
+        <ul class="features">
+          <li><i data-icon="land"></i><div><h3>Walk the land</h3><p>See the slope, surroundings and boundaries of the parcel you’re considering.</p></div></li>
+          <li><i data-icon="lots"></i><div><h3>Compare locations</h3><p>Look at the lot plan and check how each option connects to nearby roads.</p></div></li>
+          <li><i data-icon="doc"></i><div><h3>Check the details</h3><p>Ask for the title documents, permitted uses, utility access and full cost breakdown.</p></div></li>
+        </ul>
+        <a class="text-link" href="#site-visit" data-intent="Site visit"><i data-icon="calendar"></i>Request a Site Visit</a>
+      </div>
+    </section>
+    <!-- END 06 -->
+
+    <!-- START 07 · PHOTO GALLERY — change paths and captions in config.js -->
+    <section id="gallery" class="section gallery">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Photo gallery</p><h2>Landscapes in focus.</h2></div>
+          <p data-sample>Sample photography only. Request current property photos before choosing a lot.</p>
+        </div>
+        <div id="gallery-grid"></div>
+      </div>
+    </section>
+    <!-- END 07 -->
+
+    <!-- START 08 · DRONE VIDEO — set droneVideo and videoPoster in config.js -->
+    <section id="film" class="film">
+      <img alt="" loading="lazy" id="poster">
+      <div>
+        <p id="film-label" class="eyebrow">Sample photo slideshow</p>
+        <h2>The view from above.</h2>
+        <button data-watch class="btn outline" type="button"><i data-icon="play"></i><span data-watch-label>Watch Preview</span></button>
+      </div>
+    </section>
+    <!-- END 08 -->
+
+    <!-- START 09 · LOCATION — add the exact map, directions and landmarks in config.js -->
+    <section class="wrap section location" id="location">
+      <div>
+        <p class="eyebrow">Property location</p>
+        <h2 data-location>Santa Maria, Laguna</h2>
+        <p id="map-caption">The map link shows the municipality. Request the exact meeting point before traveling.</p>
+        <ul id="landmarks"></ul>
+        <div class="actions">
+          <a class="btn primary" id="directions" target="_blank" rel="noopener noreferrer"><i data-icon="pin"></i><span>View Town Map</span></a>
+          <a href="#site-visit" class="btn line" data-intent="Site visit">Request a Site Visit</a>
+        </div>
+      </div>
+      <div id="map-frame">
+        <img loading="lazy" src="images/river.webp" alt="Illustrative aerial view of a riverside road">
+      </div>
+    </section>
+    <!-- END 09 -->
+
+    <!-- START 10 · JOTFORM — paste your public link once in config.js -->
+    <section id="inquiry" class="section inquiry">
+      <div class="wrap inquiry-grid" id="reservation">
+        <div>
+          <p class="eyebrow">Get in touch</p><h2>Tell us what you’re looking for.</h2>
+          <p>Ask for property details, start a reservation inquiry or plan a site visit in Santa Maria, Laguna.</p>
+          <p id="form-mode" class="fine"></p>
+          <a href="privacy.html" class="policy">Privacy notice</a>
+        </div>
+        <div class="inquiry-box" id="site-visit">
+          <!-- CALENDLY · Set calendly in config.js to enable the booking link. -->
+          <section id="visit-panel" aria-labelledby="visit-title" hidden>
+            <h3 id="visit-title"><i data-icon="calendar"></i>Request a Site Visit</h3>
+            <p id="visit-status">Calendly booking is coming soon. A visit request doesn’t reserve a date. Please wait for confirmation before traveling.</p>
+            <a id="calendly-link" class="btn primary" target="_blank" rel="noopener noreferrer" hidden>Choose a Time on Calendly</a>
+          </section>
+          <!-- END CALENDLY -->
+          <form id="inquiry-form">
+            <label>I’m interested in
+              <select id="purpose">
+                <option>Property details</option>
+                <option>Reservation</option>
+                <option>Site visit</option>
+              </select>
+            </label>
+            <p class="fine" id="reservation-note" hidden>Ask about lot availability, reservation fees and required documents. An inquiry doesn’t place a hold on a lot.</p>
+            <label>Lot type<select id="interest"><option value="">Help me choose</option></select></label>
+            <label>Preferred area in sqm (optional)<input id="preferred-area" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="e.g. 100"></label>
+            <button class="btn primary" type="submit" id="form-action">Prepare My Inquiry</button>
+          </form>
+          <div id="inquiry-result" hidden>
+            <button type="button" class="text-link" id="edit-choice">Edit preferences</button>
+            <div id="form-slot"></div>
+            <div id="copy-status" role="status"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- END 10 -->
+
+    <!-- START 11 · FAQ — edit the answers in config.js -->
+    <section id="faq" class="section wrap faq">
+      <div><p class="eyebrow">FAQ</p><h2>Frequently asked questions.</h2><a href="#contact" class="text-link">Contact us</a></div>
+      <div id="questions"></div>
+    </section>
+    <!-- END 11 -->
+
+    <!-- START 12 · CONTACT — add email, Facebook, phone and WhatsApp in config.js -->
+    <section id="contact" class="contact section">
+      <div class="wrap">
+        <p class="eyebrow">Contact us</p><h2>Talk to HighGround<wbr>Properties.</h2>
+        <div class="contacts" id="contacts"></div>
+        <p id="office"></p>
+      </div>
+    </section>
+    <!-- END 12 -->
+
+    <!-- START 13 · FINAL CALL TO ACTION -->
+    <section class="final section">
+      <div class="wrap">
+        <h2>Ready to see the land?</h2>
+        <p>Regular inner lots for only <strong data-base></strong> per sqm.</p>
+        <div class="actions">
+          <a href="#inquiry" class="btn on-dark">Inquire Now</a>
+          <a href="#site-visit" class="btn outline" data-intent="Site visit">Request a Site Visit</a>
+        </div>
+      </div>
+    </section>
+    <!-- END 13 -->
+  </main>
+
+  <!-- START 14 · FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="brand" href="#home" aria-label="HighGroundProperties home"><img data-logo alt="" width="58" height="58"><span>HighGround<small>Properties</small></span></a>
+        <nav aria-label="Footer"><a href="#properties">Properties</a><a href="#calculator">Calculator</a><a href="#gallery">Gallery</a><a href="#location">Location</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+        <a class="round" href="#home" aria-label="Back to top"><i data-icon="up"></i></a>
+      </div>
+      <div class="footer-base">
+        <span>© <span id="year"></span> HighGroundProperties</span>
+        <span><a href="privacy.html">Privacy</a><a href="terms.html">Terms &amp; disclaimer</a><button class="plain" id="replay">Replay intro</button></span>
+      </div>
+    </div>
+  </footer>
+  <!-- END 14 -->
+
+  <!-- START 15 · MOBILE ACTIONS & CHATBOT — chatbot.js -->
+  <div class="mobile-bar">
+    <a data-call href="#contact"><i data-icon="phone"></i><span>Call Now</span></a>
+    <a data-whatsapp href="#contact" aria-label="WhatsApp coming soon. View contact options."><i data-icon="whatsapp"></i>WhatsApp</a>
+    <a class="btn on-dark" href="#inquiry">Inquire Now</a>
+  </div>
+  <button class="chat-open" type="button" aria-label="Open chat" aria-controls="chat" aria-expanded="false"><i data-icon="chat"></i></button>
+  <aside id="chat" hidden aria-label="HighGroundProperties virtual assistant">
+    <div class="chat-top">
+      <img data-logo width="42" height="42" alt="">
+      <div><strong>HighGroundProperties</strong><small>Virtual assistant</small></div>
+      <button type="button" class="plain" aria-label="Close chat"><i data-icon="close"></i></button>
+    </div>
+    <div class="chat-body">
+      <div id="reply" aria-live="polite"></div>
+      <div class="topics"></div>
+    </div>
+  </aside>
+  <!-- END 15 -->
+
+  <!-- START 16 · PHOTO & VIDEO VIEWERS -->
+  <dialog id="lightbox" class="media" aria-label="Photo viewer">
+    <button type="button" class="round dismiss" aria-label="Close gallery"><i data-icon="close"></i></button>
+    <div class="picture">
+      <button type="button" class="round previous" aria-label="Previous photo"><i data-icon="left"></i></button>
+      <img id="large-photo" alt="">
+      <button type="button" class="round next" aria-label="Next photo"><i data-icon="right"></i></button>
+    </div>
+    <p id="caption" aria-live="polite"></p>
+  </dialog>
+  <dialog id="cinema" class="media" aria-label="Landscape film">
+    <button type="button" class="round dismiss" aria-label="Close video"><i data-icon="close"></i></button>
+    <div id="player"></div>
+    <p id="film-info"></p>
+  </dialog>
+  <!-- END 16 -->
+</body>
+</html>

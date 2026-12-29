@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-PH">
+<head>
+  <meta charset="utf-8">
+  <meta name="theme-color" content="#003060">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Terms &amp; disclaimer | HighGroundProperties</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="fonts/montserrat.css">
+  <link rel="stylesheet" href="fonts/playfairdisplay.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="animations.css">
+  <script src="config.js"></script>
+</head>
+<body class="simple">
+  <header>
+    <div class="wrap head-row">
+      <a class="brand" href="index.html#home" aria-label="HighGroundProperties home">
+        <img id="logo" width="58" height="58" alt="">
+        <span>HighGround<small>Properties</small></span>
+      </a>
+      <a class="btn on-dark nav-cta" href="index.html#home">Home</a>
+    </div>
+  </header>
+  <main>
+    <p class="eyebrow">Property information</p>
+    <h1>Terms &amp; disclaimer</h1>
+    <!-- [ADD VERIFIED SELLER, PROJECT, REGISTRATION AND LICENSING DETAILS HERE] -->
+<p>This page provides initial information about land in Santa Maria, Laguna. An inquiry does not reserve a lot or commit you to a purchase.</p>
+<h2>Prices and lot sizes</h2>
+<p>All rates are in Philippine pesos per square meter. The calculator multiplies an area you choose by the listed rate. It excludes taxes, transfer costs and other charges. A sample area does not imply that a parcel of that size is available.</p>
+<h2>Photos and location</h2>
+<p data-disclosure>The opening panorama is an AI illustration. The other sample photos and the slideshow are illustrative. They do not represent the lots for sale, road access, boundaries, amenities or views.</p>
+<p>Request the latest lot plan and a verified map pin before making a visit. Confirm the lot dimensions, title, permitted uses, payment terms and costs directly with the seller.</p>
+<h2>Site visits</h2>
+<p>A site visit request is subject to confirmation. Agree on the date, time and meeting place before traveling.</p>
+    <a class="btn primary" href="index.html#properties">Compare Lots</a>
+  </main>
+  <script>
+    document.getElementById("logo").src = window.PROPERTY_SITE.logo;
+    const sample = document.querySelector("[data-disclosure]");
+    if (sample) sample.hidden = !window.PROPERTY_SITE.samplePhotos;
+  </script>
+</body>
+</html>

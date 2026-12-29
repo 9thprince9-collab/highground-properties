@@ -1,0 +1,8 @@
+Playfair Display • Google Fonts
+https://fonts.google.com/specimen/Playfair+Display
+SIL Open Font License 1.1
+https://raw.githubusercontent.com/google/fonts/main/ofl/playfairdisplay/OFL.txt
+
+Original font files
+playfairdisplay-latin.woff2
+https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgA.woff2
