@@ -257,3 +257,7 @@ footer{background:var(--night);color:white;padding:48px 0 26px}
 #visit-panel {
   display: none !important;
 }
+/* Hide the reservation helper message. */
+#reservation-note {
+  display: none !important;
+}
