@@ -155,7 +155,6 @@ select{appearance:none;padding-right:38px;background:white url("data:image/svg+x
 .inquiry-box label{margin-bottom:19px}
 .inquiry-box .btn{width:100%;margin-top:8px}
 #site-visit,#reservation{scroll-margin-top:16px}
-#reservation-note{margin:-6px 0 19px;color:var(--body);padding:12px 15px;border-radius:7px;background:var(--mist)}
 #visit-panel{background:var(--mist);border:1px solid var(--rule);border-radius:12px;padding:clamp(16px,2vw,24px);margin-bottom:22px}
 #visit-title{display:flex;align-items:center;gap:12px;font-size:clamp(1.25rem,1.8vw,1.62rem);line-height:1.2}
 #visit-title i{color:var(--blue);font-size:1.125rem}
@@ -255,9 +254,5 @@ footer{background:var(--night);color:white;padding:48px 0 26px}
 .simple main a:not(.btn){text-decoration:underline}
 /* Hide the extra booking panel above the inquiry form. */
 #visit-panel {
-  display: none !important;
-}
-/* Hide the reservation helper message. */
-#reservation-note {
   display: none !important;
 }
