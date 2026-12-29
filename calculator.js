@@ -36,9 +36,7 @@ if (calendlyURL) {
 function displayInquiryOptions() {
   const isReservation = reason.value === "Reservation";
   visitPanel.hidden = reason.value !== "Site visit";
-  $("#reservation-note").hidden = !isReservation;
-  if (isReservation) reason.setAttribute("aria-describedby","reservation-note");
-  else reason.removeAttribute("aria-describedby");
+reason.removeAttribute("aria-describedby");
   if (!site.jotform) {
     $("#form-action").textContent = isReservation ? "Prepare Reservation Inquiry"
       : reason.value === "Site visit" ? "Prepare Visit Request" : "Prepare My Inquiry";
