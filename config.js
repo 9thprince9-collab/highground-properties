@@ -27,8 +27,7 @@ window.PROPERTY_SITE = {
 
   // Site visits. Paste your public Calendly event link between the quotes.
   // Leave blank to show "Coming soon" and keep the visit inquiry available.
-  calendly: "", // [YOUR_CALENDLY_SITE_VISIT_LINK]
-
+  calendly: "https://calendly.com/contact-highgroundproperties/others",
   // 4. Replace these sample visuals with your own before advertising.
   // Keep the photo disclosure on until ALL sample photos have been replaced.
   samplePhotos: true,
