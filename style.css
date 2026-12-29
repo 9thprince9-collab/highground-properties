@@ -253,3 +253,7 @@ footer{background:var(--night);color:white;padding:48px 0 26px}
 .simple main p{margin-bottom:15px;color:var(--body)}
 .simple main .btn{margin-top:26px}
 .simple main a:not(.btn){text-decoration:underline}
+/* Hide the extra booking panel above the inquiry form. */
+#visit-panel {
+  display: none !important;
+}
