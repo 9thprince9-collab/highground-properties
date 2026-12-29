@@ -150,7 +150,7 @@ function copyableMessage(lot,area) {
   draft.readOnly = true;
   draft.value = message;
   draft.setAttribute("aria-label","Your inquiry draft");
-  const copy = make("button","Copy Inquiry");
+  const copy = make("button","Send a message");
   copy.type = "button";
   copy.className = "btn primary";
   copy.onclick = async () => {
