@@ -377,3 +377,24 @@ if (whatsappUrl) {
   shortcut.setAttribute("aria-label","Chat on WhatsApp");
 }
 onScroll();
+// Main CTA: Book a Call through Calendly.
+if (calendlyURL) {
+  const secondary = $(".final .actions .outline");
+  if (secondary) {
+    secondary.href = "#inquiry";
+    secondary.textContent = "Ask a Question";
+    secondary.removeAttribute("data-intent");
+  }
+
+  all(
+    '#header .nav-cta, #home .actions > a.btn, ' +
+    '.mobile-bar > a.btn, .final .actions > a:first-child, ' +
+    'a[data-intent="Site visit"]'
+  ).forEach(link => {
+    link.href = calendlyURL;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Book a Call";
+    link.removeAttribute("data-intent");
+  });
+}
