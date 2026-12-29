@@ -76,7 +76,7 @@ function syncIntroClock() {
 document.addEventListener("visibilitychange", syncIntroClock);
 function beginIntro(manual = false) {
   if (intro.open) return;
-  remaining = manual ? null : 3350;
+  remaining = null;
   intro.classList.remove("leaving", "suspended");
   document.body.classList.remove("arrive");
   intro.showModal();
@@ -116,10 +116,9 @@ if (site.introSound) {
     updateSound();
   };
 }
-$("#enter").onclick = $(".skip-intro").onclick = enterSite;
-intro.addEventListener("keydown", e => {
-  if (["ArrowDown","ArrowRight"].includes(e.key)) { e.preventDefault(); enterSite(); }
-});
+$("#enter").onclick = enterSite;
+$(".skip-intro")?.remove();
+intro.addEventListener("cancel", e => e.preventDefault());
 $("#replay").onclick = () => {
   window.scrollTo({top: 0, behavior: "instant"});
   $("#header .brand").focus({preventScroll:true});
